@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín 💘</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    color: white;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+#respuestas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 80px;
+}
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.respuesta-btn {
+    background: white;
+    color: #e91e63;
+    font-weight: bold;
+}
+
+.respuesta-btn:hover {
+    transform: scale(1.05);
+}
+
+#siguiente {
+    position: absolute;
+    background: #e91e63;
+    color: white;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 150px;
+}
+
+.resultado {
+    display: none;
+    animation: fadeIn 1s ease forwards;
+}
+
+.resultado img {
+    width: 100%;
+    border-radius: 20px;
+    margin-top: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div id="quiz">
+        <h2 id="pregunta"></h2>
+        <div id="respuestas"></div>
+        <button id="siguiente">No va a ver aciertalo chulangana</button>
+    </div>
+
+    <div class="resultado" id="resultado">
+        <h2>💘 Feliz San Valentín 💘</h2>
+        <p>Felicidades! acertastes todos mirimiiiiic, espero pasar muchos mas momentos contigo, y con nuestro maravilloso mirrijo 🐶❤️, te amo!</p>
+    
+        <svg viewBox="0 0 500 350" width="100%" style="margin-top:15px; border-radius:20px; background:#ffe6f0;">
+            
+            <!-- Corazones -->
+            <text x="40" y="40" font-size="30">❤️</text>
+            <text x="420" y="60" font-size="25">💕</text>
+            <text x="250" y="30" font-size="20">💖</text>
+    
+            <!-- Persona 1 -->
+            <circle cx="180" cy="140" r="40" fill="#fddbb0"/>
+            <rect x="150" y="180" width="60" height="90" rx="20" fill="#ff6f91"/>
+    
+            <!-- Persona 2 -->
+            <circle cx="300" cy="140" r="40" fill="#fddbb0"/>
+            <rect x="270" y="180" width="60" height="90" rx="20" fill="#ff9671"/>
+    
+            <!-- Brazos abrazando -->
+            <rect x="210" y="200" width="80" height="20" rx="10" fill="#fddbb0"/>
+    
+            <!-- Chihuahua -->
+            <ellipse cx="250" cy="260" rx="45" ry="25" fill="#d9a066"/>
+            <circle cx="215" cy="240" r="18" fill="#d9a066"/>
+            <circle cx="210" cy="235" r="3" fill="black"/>
+            <polygon points="200,220 210,205 220,220" fill="#c68642"/>
+            <polygon points="220,220 230,205 240,220" fill="#c68642"/>
+            <circle cx="225" cy="245" r="3" fill="black"/>
+    
+        </svg>
+    </div>
+    
+</div>
+
+<script>
+const preguntas = [
+{
+    pregunta: "¿Qué día es San Valentín? Esta de calentamiento, no te me vengas arriba eh",
+    opciones: ["14 de febrero", "1 de enero", "25 de diciembre", "31 de octubre"],
+    correcta: 0
+},
+{
+    pregunta: "¿Qué día empezamos nuestra relación por segunda vez?",
+    opciones: ["25 mayo", "27 Junio", "15 Octubre", "15 Mayo"],
+    correcta: 3
+},
+{
+    pregunta: "¿Quieres mas a mi mijo o a mi?",
+    opciones: ["Mijo", "BB", "Dinero", "Mijo x2"],
+    correcta: 3
+},
+{
+    pregunta: "¿Cual es tu comida favorita que hace nene?",
+    opciones: ["Carbonara", "Boloñesa", "Carne", "POTAJE!!!!"],
+    correcta: 0
+},
+{
+    pregunta: "¿A que le huelen las patitas a Mijo?",
+    opciones: ["Perejil", "Pimiento", "Chetitos", "Ruina gorda"],
+    correcta: 2
+},
+{
+    pregunta: "¿Cancion favorita de tu nenote?",
+    opciones: ["Neverita", "Tu no vive asih", "Katy Perry", "Jony me lavo 88"],
+    correcta: 1
+},
+{
+    pregunta: "¿Del uno al 10 cuanto me amas?",
+    opciones: ["10", "0", "-10", "-800"],
+    correcta: 0
+},
+{
+    pregunta: "¿Y del 10 al 0 cuanto me amas?",
+    opciones: ["232", "0", "10", "800"],
+    correcta: 1
+},
+{
+    pregunta: "¿Tendriamos que lavar a mijillo?",
+    opciones: ["No pobrecito mijo", "Es una peste", "Claro que es pestoso", "Que divino igual que su padre"],
+    correcta: 3
+},
+{
+    pregunta: "Por ultimo... ¿Me invitaras a un Makas?",
+    opciones: ["No que estoy to tiesa", "Hombre! y tanto bebe", "No va ver", "ni de coña"],
+    correcta: 1
+},
+{
+    pregunta: "Ahora si jijis la ultima ¿Palabra favorita de tu nene?",
+    opciones: ["Maramac", "Mirimic", "Murumuc", "Moromoc"],
+    correcta: 1
+},
+];
+
+let preguntaActual = 0;
+let respondidoCorrecto = false;
+
+const frases = [
+"👀 Casi casi... pero no Jah",
+"😜 No me pillas jujis te falta flow!",
+"💘 Respóndela bien q te pegare!",
+"💕 Inténtalo otra vez jijiiiii",
+"😏 Así no vale bebebebebe!"
+];
+
+const preguntaElemento = document.getElementById("pregunta");
+const respuestasElemento = document.getElementById("respuestas");
+const botonSiguiente = document.getElementById("siguiente");
+const resultado = document.getElementById("resultado");
+const quiz = document.getElementById("quiz");
+
+function mostrarPregunta() {
+    respondidoCorrecto = false;
+    botonSiguiente.textContent = "No va a ver, aciertalo chulangana";
+    botonSiguiente.style.left = "50%";
+    botonSiguiente.style.bottom = "20px";
+    botonSiguiente.style.top = "auto";
+    botonSiguiente.style.transform = "translateX(-50%)";
+
+    const actual = preguntas[preguntaActual];
+    preguntaElemento.textContent = actual.pregunta;
+    respuestasElemento.innerHTML = "";
+
+    actual.opciones.forEach((opcion, index) => {
+        const btn = document.createElement("button");
+        btn.textContent = opcion;
+        btn.classList.add("respuesta-btn");
+        btn.onclick = () => verificarRespuesta(index);
+        respuestasElemento.appendChild(btn);
+    });
+}
+
+function verificarRespuesta(index) {
+    if (index === preguntas[preguntaActual].correcta) {
+        respondidoCorrecto = true;
+        botonSiguiente.textContent = "Ahora sí 😍";
+    } else {
+        alert("❌ Incorrecto bebesaura 💔 prueba otra vez jijijiiis");
+    }
+}
+
+botonSiguiente.addEventListener("mouseover", () => {
+    if (!respondidoCorrecto) {
+        const container = document.querySelector(".container");
+        const maxX = container.clientWidth - botonSiguiente.offsetWidth;
+        const maxY = 120;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        botonSiguiente.style.left = randomX + "px";
+        botonSiguiente.style.top = randomY + "px";
+        botonSiguiente.style.bottom = "auto";
+        botonSiguiente.style.transform = "none";
+
+        const fraseRandom = frases[Math.floor(Math.random() * frases.length)];
+        botonSiguiente.textContent = fraseRandom;
+    }
+});
+
+botonSiguiente.onclick = () => {
+    if (!respondidoCorrecto) return;
+
+    preguntaActual++;
+    if (preguntaActual < preguntas.length) {
+        mostrarPregunta();
+    } else {
+        quiz.style.display = "none";
+        resultado.style.display = "block";
+    }
+};
+
+mostrarPregunta();
+</script>
+
+</body>
+</html>
